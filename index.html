@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') { document.documentElement.dataset.theme = t; return; }
+      } catch (e) {}
+      if (matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tejesh Annavarapu</title>
+  <meta name="description" content="AI engineer in Richmond, VA. LLM apps, retrieval and evaluation on messy real-world data." />
+  <meta property="og:title" content="Tejesh Annavarapu" />
+  <meta property="og:description" content="AI engineer in Richmond, VA. LLM apps, retrieval and evaluation on messy real-world data." />
+  <meta property="og:url" content="https://tejesh18.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta id="theme-color" name="theme-color" content="#0b0d10" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Telugu:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bar">
+    <span class="bar-title">~/tejesh</span>
+    <button class="theme-btn" id="theme-btn" aria-label="Toggle light or dark mode">
+      <span class="ps">$</span> theme <span id="theme-arg">--light</span>
+    </button>
+  </div>
+
+  <main class="page">
+
+    <section class="block hero">
+      <p class="cmd"><span class="ps">~ $</span> <span id="typed" data-text="whoami"></span><span class="cursor" id="cursor"></span></p>
+      <div class="out hero-out" id="hero-out">
+        <h1 class="name">Tejesh Annavarapu</h1>
+        <p class="role">ai engineer · richmond, va</p>
+        <p class="bio">
+          I build LLM apps, retrieval, and the data plumbing underneath them.
+          Right now I'm on a small AI team at Auerbach Grayson, building tools
+          for the firm's analysts and leadership. The one I'm proudest of started
+          as a prototype I pitched and now runs for the trading desk every morning.
+        </p>
+        <p class="bio">
+          Originally from Hyderabad, India. I did my undergrad there at GRIET, then
+          moved to Richmond for an MS in computer science at VCU. I like projects
+          where the hard part is getting messy real-world data into a shape a model
+          can actually use.
+        </p>
+        <p class="bio">
+          Off the clock I'm watching or playing sports, pretty much any sport.
+          Movies come a close second.
+        </p>
+
+        <!-- Vemana padyam: practice is what gets things done -->
+        <figure class="verse" lang="te">
+          <blockquote>
+            <p>సాధనమున పనులు సమకూరు ధరలోన</p>
+          </blockquote>
+          <figcaption lang="en">
+            <span class="verse-roman">saadhanamuna panulu samakooru dharalona</span>
+            <span class="verse-en">with practice, anything gets done. (vemana)</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <p class="cmd"><span class="ps">~ $</span> ls work/</p>
+      <div class="out">
+
+        <article class="item">
+          <div class="item-head">
+            <h3>AI Engineer <span class="dim">· Auerbach Grayson</span></h3>
+            <span class="when">aug 2026 – now</span>
+          </div>
+          <p class="desc">Part of the small team, working directly with the CTO, building the firm's new platform: one product connecting institutional investors with research on thousands of companies, analysts and events from exclusive local partner brokers in over 120 markets. It replaces eight legacy systems.</p>
+          <ul class="points">
+            <li><b>The platform:</b> clients find research, analysts and covered companies, request meetings and register for events; partners onboard their analysts and publish. My parts: per-request auth and role-based access, org and user management, analyst and partner onboarding imports, and the events experience.</li>
+            <li><b>Research pipeline:</b> largest contributor to the console that brings partner research in. Automatic ingestion from partner sites (logged-in sessions, JavaScript-rendered viewers, zip bundles, safe concurrent runs) and intake rules that separate real reports from noise.</li>
+            <li><b>Morning Brief:</b> an internal AI tool I pitched and built for the sales &amp; trading desk. Every daily standup becomes a summary, tracked action items and a linked wiki of people and companies. It grew from a prototype I demoed to leadership into a tool that runs every day.
+              <ul class="points">
+                <li>Hybrid retrieval over ~9,200 transcript chunks (TF-IDF + bge-small embeddings) with incremental daily indexing, plus LLM-answered search over the full archive.</li>
+                <li>After costs ran away (~$45 in two days), every LLM call goes through one gateway with a hard daily cap (atomic reserve-then-settle), Claude → Groq fallback, and retries that never overwrite a good result.</li>
+              </ul>
+            </li>
+            <li>Also on the team behind Golden Record (matching the same clients across systems that share no IDs), and built an LLM-drafted weekly release digest for the company.</li>
+          </ul>
+          <p class="tags"><span>python</span><span>rag</span><span>embeddings</span><span>claude api</span><span>sqlite</span><span>next.js</span><span>nestjs</span><span>aws</span></p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3>IT Analyst <span class="dim">· Blair-Dumond</span></h3>
+            <span class="when">may – jul 2026</span>
+          </div>
+          <ul class="points">
+            <li>Agentic RAG on the Claude API over the company's internal documents.</li>
+            <li>Replaced a manual bid routing process with a Python pipeline that classifies and dispatches bids.</li>
+            <li>IoT production tracking for the shop floor (BeagleBone, PostgreSQL, Flask), plus ERP reporting automated with Power Query.</li>
+          </ul>
+          <p class="tags"><span>claude api</span><span>python</span><span>postgresql</span><span>iot</span></p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3>ML Research Assistant <span class="dim">· VCU Health, Speich Lab</span></h3>
+            <span class="when">apr – jul 2026</span>
+          </div>
+          <ul class="points">
+            <li>Uroflowmetry waveform classification: a vision model reads metrics off clinical slides, XGBoost classifies them across six waveform classes.</li>
+          </ul>
+          <p class="tags"><span>xgboost</span><span>vision</span><span>eval</span></p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3>Data Analytics Engineer <span class="dim">· VCU Technology Services</span></h3>
+            <span class="when">may – jul 2026</span>
+          </div>
+          <ul class="points">
+            <li>Python ETL plus a Tableau dashboard used by 40+ departments. Also turned up 13 expiring contracts nobody was tracking.</li>
+          </ul>
+          <p class="tags"><span>python</span><span>tableau</span><span>apps script</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <p class="cmd"><span class="ps">~ $</span> ls projects/</p>
+      <div class="out">
+        <!-- to link a project, change <h3 class="proj">name/</h3>
+             to <h3 class="proj"><a href="URL" target="_blank" rel="noopener">name/ ↗</a></h3> -->
+        <article class="item">
+          <div class="item-head">
+            <h3 class="proj"><a href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener" data-preview="img/ai-hype-checker.jpg">ai-hype-checker/ ↗</a></h3>
+            <span class="when">live · updates hourly</span>
+          </div>
+          <p class="result">only 15% of big companies' AI sentences are claims you can check. Apple: 47 AI sentences, zero checkable.</p>
+          <p class="desc">Reads every sentence about AI in big companies' 10-K filings and labels it as a checkable claim, a vague claim, a risk warning or background. Across 1,177 sentences from 15 companies, only 15% could be checked. bge-small embeddings plus logistic regression (0.73 macro F1) beat fine-tuning on 252 hand-labeled sentences. An AWS pipeline built with Terraform (EventBridge, Lambda, S3, CloudFront) picks up new filings from EDGAR every hour.</p>
+          <p class="tags"><span>python</span><span>nlp</span><span>aws lambda</span><span>terraform</span><span>react</span></p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="proj"><a href="https://tejesh18.github.io/recall-checker/" target="_blank" rel="noopener" data-preview="img/recall-checker.jpg">recall-checker/ ↗</a></h3>
+            <span class="when">live · try the sample orders</span>
+          </div>
+          <p class="result">1.00 precision, 0 false alarms on 2,000 random Amazon listings (baseline flagged 373).</p>
+          <p class="desc">Checks your Amazon order history against every U.S. product recall since 2016, entirely in the browser. The hard part is matching messy product titles to recall notices. I labeled 350 listing/recall pairs and went from a baseline that flagged one in five ordinary products to 1.00 precision with zero false alarms on 2,000 random listings. The recall list rebuilds from cpsc.gov every morning.</p>
+          <p class="tags"><span>python</span><span>entity matching</span><span>typescript</span><span>react</span></p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="proj"><a href="https://github.com/Tejesh18/wiki-search" target="_blank" rel="noopener">wiki-search/ ↗</a></h3>
+            <span class="when">rust · code</span>
+          </div>
+          <p class="result">hand-written HNSW: 0.954 recall@10 at 0.34 ms, vs hnswlib 0.947 and FAISS 0.949.</p>
+          <p class="desc">A Wikipedia search engine built from scratch in Rust: BM25 over an inverted index (matches Anserini on NQ), block-max MaxScore for 3x faster queries, and my own HNSW vector index, which keeps pace with hnswlib and FAISS on recall and latency. Hybrid fusion and a cross-encoder reranker run on top, with the corpus embedded across 27 GitHub Actions runners.</p>
+          <p class="tags"><span>rust</span><span>information retrieval</span><span>hnsw</span><span>python</span></p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="proj"><a href="https://tejesh18.github.io/vcu-finance-dashboard/" target="_blank" rel="noopener">vcu-finance-dashboard/ ↗</a></h3>
+            <span class="when">live</span>
+          </div>
+          <p class="desc">Spending, budgets and contracts for VCU Technology Services. An Apps Script job cleans and merges the sources every hour and pushes CSVs to the repo, and GitHub Pages serves the dashboard.</p>
+          <p class="tags"><span>apps script</span><span>javascript</span><span>github pages</span></p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="proj"><a href="https://github.com/Tejesh18/Personal-Identifiable-Information-PII-Data-Masker" target="_blank" rel="noopener">pii-masker/ ↗</a></h3>
+          </div>
+          <p class="desc">Finds and masks personal information in text and images before the data goes anywhere else.</p>
+          <p class="tags"><span>python</span><span>spacy</span><span>opencv</span></p>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3 class="proj"><a href="https://whats-on-rva2.vercel.app/" target="_blank" rel="noopener">whats-on-rva/ ↗</a></h3>
+            <span class="when">live</span>
+          </div>
+          <p class="desc">Richmond arts and events in one place, pulled from existing public listings and tied to neighborhood history.</p>
+          <p class="tags"><span>javascript</span><span>maps</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <p class="cmd"><span class="ps">~ $</span> ls notes/</p>
+      <div class="out">
+        <!-- rough drafts from your resume and READMEs.
+             rewrite them in your own words; this is the part people read to get a feel for you. -->
+        <details class="note">
+          <summary>when-the-prompt-was-the-bug.md</summary>
+          <div class="note-body">
+            <p>At the Speich lab, the classifier kept leaning toward the same couple of waveform classes. The model was fine. The prompt that pulled numbers off the slides was nudging the values in a consistent direction.</p>
+            <p>I only found it by looking at the failure cases one by one instead of staring at the accuracy number. After a few rounds of changing the prompt structure and re-running cross-validation, the predictions settled down.</p>
+          </div>
+        </details>
+        <details class="note">
+          <summary>free-hosting-has-limits.md</summary>
+          <div class="note-body">
+            <p>The VCU finance dashboard refreshes its data every hour. Netlify's free deploy quota couldn't keep up with that, and the site quietly went stale. I moved it to GitHub Pages and added a "data current through" date computed from the data itself, so stale data is obvious at a glance.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <p class="cmd"><span class="ps">~ $</span> cat misc.txt</p>
+      <div class="out">
+        <article class="item">
+          <div class="item-head">
+            <h3>MS Computer Science <span class="dim">· Virginia Commonwealth University</span></h3>
+            <span class="when">2024 – 2026</span>
+          </div>
+          <p class="small">3.80 GPA. ML, advanced databases, data viz.</p>
+        </article>
+        <article class="item">
+          <div class="item-head">
+            <h3>B.Tech, CS &amp; Business Systems <span class="dim">· GRIET, Hyderabad</span></h3>
+          </div>
+        </article>
+        <ul class="points misc">
+          <li>1st place, Epitome Hackathon (driver drowsiness detection)</li>
+          <li>2nd place, IEEE CodXpress</li>
+          <li>Oracle Cloud certified: Generative AI Professional, Data Science Professional</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <p class="cmd"><span class="ps">~ $</span> contact</p>
+      <div class="out">
+        <p>happy to talk about AI work, RAG, or anything on this page.</p>
+        <p class="links">
+          <a href="mailto:tejeshannavarapu1804@gmail.com">email ↗</a>
+          <a href="https://github.com/Tejesh18" target="_blank" rel="noopener">github ↗</a>
+          <a href="https://www.linkedin.com/in/tejeshannavarapu/" target="_blank" rel="noopener">linkedin ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- interactive prompt -->
+    <section class="term" id="term">
+      <p class="term-hint">this part is real. type <b>help</b> and hit enter.</p>
+      <div class="term-out" id="term-out" aria-live="polite"></div>
+      <label class="cmd term-line">
+        <span class="ps">~ $</span>
+        <input id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal command">
+      </label>
+    </section>
+    <p class="hint">press <kbd>t</kbd> to toggle theme · <kbd>tab</kbd> completes · <kbd>↑</kbd> history</p>
+  </main>
+
+  <div class="preview" id="preview" aria-hidden="true"><img alt="" /></div>
+  <script src="script.js"></script>
+</body>
+</html>
