@@ -6,7 +6,7 @@
   const isDark = () => root.dataset.theme
     ? root.dataset.theme === 'dark'
     : matchMedia('(prefers-color-scheme: dark)').matches;
-  const sync = () => meta.setAttribute('content', isDark() ? '#0f1115' : '#fbfbfa');
+  const sync = () => meta.setAttribute('content', isDark() ? '#17150f' : '#f6f3ec');
   sync();
   btn.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
@@ -16,18 +16,16 @@
   });
 })();
 
-// Hover tooltip on every bar: method, value, and what the chart measures.
+// Hover tooltip on every bar: what it is, the value, and what's measured.
 (function tooltips() {
   const tip = document.getElementById('tip');
   const show = (row, x, y) => {
-    const fig = row.closest('figure');
-    const metric = fig.querySelector('figcaption').textContent;
-    const name = row.querySelector('.k').textContent;
+    const name = row.dataset.label || row.querySelector('.k')?.textContent || '';
+    const metric = row.dataset.metric || row.closest('figure').querySelector('figcaption').textContent.split('.')[0];
     const val = row.querySelector('.v').textContent;
-    tip.innerHTML = '';
-    const b = document.createElement('b'); b.textContent = name; tip.append(b);
-    tip.append(document.createElement('br'), `${metric}: ${val}`);
-    if (row.classList.contains('on')) tip.append(document.createElement('br'), 'shipped');
+    tip.replaceChildren();
+    const b = document.createElement('b'); b.textContent = name;
+    tip.append(b, document.createElement('br'), `${metric}: ${val}`);
     tip.hidden = false;
     const w = tip.offsetWidth, h = tip.offsetHeight;
     let left = x + 14, top = y + 14;

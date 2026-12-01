@@ -22,197 +22,142 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://tejesh18.github.io/img/og.png" />
-  <meta id="theme-color" name="theme-color" content="#fbfbfa" />
+  <meta id="theme-color" name="theme-color" content="#f6f3ec" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="top">
-    <a class="mark" href="#">TA</a>
-    <nav>
-      <a href="#results">Results</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
-    </nav>
-  </header>
-
   <main class="page">
 
-    <section class="hero">
+    <header class="masthead">
+      <p class="kicker">Richmond, VA <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">dark / light</button></p>
       <h1>Tejesh Annavarapu</h1>
-      <p class="pitch">AI engineer. I ship LLM systems on messy real-world data, and <em>measure whether they actually work</em>.</p>
-      <p class="meta">AI Engineer at Auerbach Grayson · Richmond, VA · MS CS, VCU</p>
-      <p class="links">
-        <a href="https://github.com/Tejesh18" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/tejeshannavarapu/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="mailto:tejeshannavarapu1804@gmail.com">Email</a>
-      </p>
-    </section>
+      <p class="pitch">I'm an AI engineer. Most of my work is getting messy real-world data into a shape a model can use, and then checking, with numbers, whether it actually worked.</p>
+      <p class="now">Right now I'm an AI Engineer at Auerbach Grayson, where a small team of us is building the firm's new platform for institutional investors and partner brokers in over 120 markets.</p>
+      <p class="links"><a href="https://github.com/Tejesh18" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/tejeshannavarapu/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:tejeshannavarapu1804@gmail.com">Email</a></p>
+    </header>
 
-    <section id="results" class="section">
-      <h2 class="label">Selected results</h2>
-      <p class="lede">Each project compared against the simpler things I tried first. The highlighted bar is what shipped.</p>
+    <p class="belief">One thing I believe: label a couple hundred examples before you argue about models. It has changed my mind about the right approach on every project below.</p>
 
-      <!-- AI Hype Checker -->
-      <article class="result">
-        <header class="r-head">
-          <h3>AI Hype Checker</h3>
-          <p class="r-links"><a href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Tejesh18/ai-hype-checker" target="_blank" rel="noopener">Code ↗</a></p>
-        </header>
-        <p class="r-what">How much of what big companies say about AI can actually be checked? Labels every AI sentence in SEC 10-K filings. Updates hourly on AWS.</p>
-        <div class="r-body">
-          <div class="hero-fig">
-            <span class="num">15%</span>
-            <span class="cap">of 1,177 AI sentences from 15 companies are checkable claims. Apple went from 6 to 47 in a year, none checkable.</span>
-          </div>
-          <figure class="chart" aria-label="Macro F1 by method on 252 hand-labeled sentences">
-            <figcaption>Macro F1 on 252 hand-labeled sentences, 5-fold CV</figcaption>
-            <div class="bars" data-max="1">
-              <div class="row"><span class="k">Keyword rules</span><span class="track"><span class="bar" style="--v:.61"></span></span><span class="v">0.61</span></div>
-              <div class="row"><span class="k">TF-IDF + LR</span><span class="track"><span class="bar" style="--v:.73"></span></span><span class="v">0.73</span></div>
-              <div class="row on"><span class="k">Embeddings + LR</span><span class="track"><span class="bar" style="--v:.73"></span></span><span class="v">0.73</span></div>
-              <div class="row"><span class="k">Fine-tuned bge</span><span class="track"><span class="bar" style="--v:.70"></span></span><span class="v">0.70</span></div>
-            </div>
-          </figure>
-        </div>
-        <p class="lesson"><b>What I learned:</b> fine-tuning lost. With ~200 training sentences per fold it overfit, so the pipeline uses embeddings plus logistic regression, which ties TF-IDF overall and wins on the classes that matter (concrete 0.69 vs 0.59).</p>
-        <p class="stack">Python · bge-small · scikit-learn · AWS Lambda, S3, CloudFront · Terraform · React</p>
-      </article>
-
-      <!-- Recall Checker -->
-      <article class="result">
-        <header class="r-head">
-          <h3>Recall Checker</h3>
-          <p class="r-links"><a href="https://tejesh18.github.io/recall-checker/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/Tejesh18/recall-checker" target="_blank" rel="noopener">Code ↗</a></p>
-        </header>
-        <p class="r-what">Checks your Amazon order history against every U.S. product recall since 2016, entirely in your browser. The hard part is matching messy product titles to recall notices.</p>
-        <div class="r-body">
-          <div class="hero-fig">
-            <span class="num">0 / 2,000</span>
-            <span class="cap">false alarms on random Amazon listings. The first version flagged 373.</span>
-          </div>
-          <div class="pair">
-            <figure class="chart" aria-label="Precision by matcher on 350 labeled pairs">
-              <figcaption>Precision</figcaption>
-              <div class="bars">
-                <div class="row"><span class="k">Brand + any word</span><span class="track"><span class="bar" style="--v:.18"></span></span><span class="v">0.18</span></div>
-                <div class="row"><span class="k">Tuned rules</span><span class="track"><span class="bar" style="--v:.87"></span></span><span class="v">0.87</span></div>
-                <div class="row on"><span class="k">Rules + LR, cutoff .9</span><span class="track"><span class="bar" style="--v:1"></span></span><span class="v">1.00</span></div>
-              </div>
-            </figure>
-            <figure class="chart" aria-label="Recall by matcher on 350 labeled pairs">
-              <figcaption>Recall</figcaption>
-              <div class="bars">
-                <div class="row"><span class="k">Brand + any word</span><span class="track"><span class="bar" style="--v:.98"></span></span><span class="v">0.98</span></div>
-                <div class="row"><span class="k">Tuned rules</span><span class="track"><span class="bar" style="--v:.75"></span></span><span class="v">0.75</span></div>
-                <div class="row on"><span class="k">Rules + LR, cutoff .9</span><span class="track"><span class="bar" style="--v:.64"></span></span><span class="v">0.64</span></div>
-              </div>
-            </figure>
-          </div>
-        </div>
-        <p class="lesson"><b>What I learned:</b> I traded recall for precision on purpose. A recall alert nobody trusts is worse than one that misses a few, so anything between 0.5 and 0.9 goes to "worth a second look" instead of being hidden. Scored on 350 hand-labeled listing/recall pairs.</p>
-        <p class="stack">Python · entity matching · logistic regression · TypeScript · React</p>
-      </article>
-
-      <!-- wiki-search -->
-      <article class="result">
-        <header class="r-head">
-          <h3>wiki-search</h3>
-          <p class="r-links"><a href="https://github.com/Tejesh18/wiki-search" target="_blank" rel="noopener">Code ↗</a></p>
-        </header>
-        <p class="r-what">A search engine over 2.68M Wikipedia passages, built from scratch: a BM25 inverted index and an HNSW vector index in Rust, scored on the Natural Questions benchmark.</p>
-        <div class="r-body">
-          <div class="hero-fig">
-            <span class="num">0.954</span>
-            <span class="cap">recall@10 at 0.34 ms for my HNSW index, vs 0.947 for hnswlib and 0.949 for FAISS on the same vectors and settings.</span>
-          </div>
-          <figure class="chart" aria-label="nDCG@10 by retriever on 3,452 NQ questions">
-            <figcaption>nDCG@10 on all 3,452 NQ test questions</figcaption>
-            <div class="bars">
-              <div class="row"><span class="k">BM25</span><span class="track"><span class="bar" style="--v:.305"></span></span><span class="v">0.305</span></div>
-              <div class="row on"><span class="k">Dense + my HNSW</span><span class="track"><span class="bar" style="--v:.497"></span></span><span class="v">0.497</span></div>
-              <div class="row"><span class="k">Hybrid (RRF)</span><span class="track"><span class="bar" style="--v:.462"></span></span><span class="v">0.462</span></div>
-            </div>
-          </figure>
-        </div>
-        <p class="lesson"><b>What I learned:</b> hybrid search made ranking worse. Plain reciprocal rank fusion gives the much weaker BM25 an equal say, so it drags good dense results down. It still finds more of the right passages in the top 50, which is what a reranker needs.</p>
-        <p class="stack">Rust · BM25 + block-max MaxScore · HNSW · Python · GitHub Actions (embeddings across 27 runners)</p>
-      </article>
-
-      <p class="next"><b>Building now:</b> Readout, which checks biotech trial-result press releases against what the trial actually registered on ClinicalTrials.gov.</p>
-    </section>
-
-    <section id="work" class="section">
-      <h2 class="label">Work</h2>
-
-      <article class="job">
-        <div class="j-head">
-          <h3>AI Engineer <span>Auerbach Grayson</span></h3>
-          <span class="when">Aug 2026 – now</span>
-        </div>
-        <p class="j-lede">Part of the small team, working directly with the CTO, building the firm's new platform: one product connecting institutional investors with research on thousands of companies, analysts and events from exclusive local partner brokers in over 120 markets. It replaces eight legacy systems.</p>
-        <ul>
-          <li><b>The platform</b> (Next.js, NestJS, PostgreSQL): clients find research, analysts and covered companies, request meetings and register for events; partners onboard their analysts and publish. My parts: per-request auth and role-based access, org and user management, onboarding imports, and the events experience.</li>
-          <li><b>Research pipeline:</b> largest contributor to the console that brings partner research in. Automatic ingestion from partner sites (logged-in sessions, JavaScript-rendered viewers, zip bundles, safe concurrent runs) and intake rules that separate real reports from noise.</li>
-          <li><b>Morning Brief:</b> an AI tool I pitched and built for the sales &amp; trading desk. Every daily standup becomes a summary, tracked action items and a linked wiki of people and companies. It went from a prototype I demoed to leadership to a tool that runs every day. Hybrid retrieval (TF-IDF + bge-small) over ~9,200 transcript chunks. After costs ran away (~$45 in two days), every LLM call goes through one gateway with a hard daily cap and a Claude → Groq fallback.</li>
-          <li>Also on the team behind Golden Record: matching the same clients across systems that share no IDs.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="j-head">
-          <h3>IT Analyst <span>Blair-Dumond</span></h3>
-          <span class="when">May – Jul 2026</span>
-        </div>
-        <ul>
-          <li>Built a RAG assistant on the Claude API over the company's internal documents, and replaced a manual bid-routing process with a Python pipeline that classifies and dispatches bids.</li>
-          <li>IoT production tracking for the shop floor (BeagleBone, PostgreSQL, Flask), plus ERP reporting automated with Power Query.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="j-head">
-          <h3>ML Research Assistant <span>VCU Health, Speich Lab</span></h3>
-          <span class="when">Apr – Jul 2026</span>
-        </div>
-        <ul>
-          <li>Uroflowmetry waveform classification: a vision model reads metrics off clinical slides, and XGBoost classifies them into six waveform classes.</li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <div class="j-head">
-          <h3>Data Analytics Engineer <span>VCU Technology Services</span></h3>
-          <span class="when">May – Jul 2026</span>
-        </div>
-        <ul>
-          <li>Python ETL and Tableau views used across 40+ departments. Turned up 13 expiring contracts nobody was tracking.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section id="about" class="section about">
-      <h2 class="label">About</h2>
-      <p>I'm from Hyderabad. I did my undergrad at GRIET, then moved to Richmond for an MS in computer science at VCU (3.80). The work I like best is where the hard part is getting messy real-world data into a shape a model can actually use, and then proving it worked.</p>
-      <p>Off the clock I'm watching or playing pretty much any sport. Movies come a close second.</p>
-      <ul class="facts">
-        <li>1st place, Epitome Hackathon</li>
-        <li>2nd place, IEEE CodXpress</li>
-        <li>Oracle Cloud: Generative AI Professional, Data Science Professional</li>
+    <!-- AI Hype Checker: told through what broke -->
+    <section class="project" id="ai-hype-checker">
+      <p class="tag">Project 01</p>
+      <h2>AI Hype Checker <span class="plinks"><a href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener">live</a> <a href="https://github.com/Tejesh18/ai-hype-checker" target="_blank" rel="noopener">code</a></span></h2>
+      <p>The analysts I work with kept hearing the same thing from their clients: they want companies that are actually doing AI, not just talking about it. Meanwhile "AI" is in every annual report now, and the SEC has started charging firms for overstating it. So I read every AI sentence in 30 10-K filings and sorted them into claims you could check, claims you couldn't, risk warnings and background.</p>
+      <p class="pull"><span class="big">15%</span> of 1,177 AI sentences were claims you could actually check. Apple went from 6 AI sentences to 47 in a year, and none of them were.</p>
+      <figure class="shot">
+        <a href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener"><img src="img/ai-hype-checker.jpg" alt="AI Hype Checker: each company's AI sentences shown as highlighter marks" loading="lazy" /></a>
+        <figcaption>Each company's 10-K, marked up like a highlighter: green you could check, yellow you couldn't, red a risk warning.</figcaption>
+      </figure>
+      <h3>Things that broke on the way</h3>
+      <ul class="broke">
+        <li>Amazon and Walmart came back with zero sections. Their "Risk Factors" headings sat inside one-row layout tables, and my parser treated them as data.</li>
+        <li>Exxon disappeared. The SEC's ticker file started pointing XOM at a new holding company that hadn't filed a 10-K yet.</li>
+        <li>The first deploy scored nothing. The hourly job fired while Terraform was still creating the S3 trigger, so 30 filings landed with no event.</li>
+        <li>I first shipped the TF-IDF model because it's 183 KB and needs no ML libraries in Lambda. On live data it moved the checkable share from 15.5% to 11.5%, because it's bad at exactly the label that matters. I switched to embeddings.</li>
+        <li>SetFit deadlocked at step 0 on a 2-core machine, so I wrote the fine-tuning loop myself in plain PyTorch, about 30 lines. Fine-tuning still lost: with ~200 sentences per fold it overfit.</li>
       </ul>
+      <p class="stack">Python · PyTorch · bge-small · scikit-learn · AWS Lambda, S3, CloudFront · Terraform · React</p>
+    </section>
+
+    <!-- Recall Checker: told through the matching problem -->
+    <section class="project" id="recall-checker">
+      <p class="tag">Project 02</p>
+      <h2>Recall Checker <span class="plinks"><a href="https://tejesh18.github.io/recall-checker/" target="_blank" rel="noopener">live</a> <a href="https://github.com/Tejesh18/recall-checker" target="_blank" rel="noopener">code</a></span></h2>
+      <p>Drop in your Amazon order history and it tells you if anything you bought was recalled. It runs in your browser, so your orders never leave your computer. The whole project is really one hard question: is this Amazon listing the same product as this recall notice?</p>
+
+      <div class="puzzle" aria-label="Three Amazon listings compared with one recall">
+        <p class="recall">Recall: <b>"Stainless King Food Jars, model SK3020"</b></p>
+        <ul>
+          <li class="yes"><span class="mk">same product</span>THERMOS Stainless King Vacuum-Insulated Food Jar, 24 Ounce, Midnight Blue</li>
+          <li class="no"><span class="mk">same brand, not recalled</span>THERMOS FUNTAINER Kids Straw Bottle</li>
+        </ul>
+        <p class="recall">Recall: <b>BISSELL Multi Reach vacuum, model 2151A</b></p>
+        <ul>
+          <li class="no"><span class="mk">right name and model, wrong product</span>Replacement Charger for BISSELL Multi Reach 2151A</li>
+        </ul>
+      </div>
+
+      <p>My first matcher, brand plus any shared word, flagged one in five ordinary products. Brands like "Comfort" and "Home" are everyday words, and half of Amazon has a brand that recalled something once. So I streamed 5 million Amazon listings, hand-labeled 350 listing/recall pairs, and kept 2,000 random listings just to count false alarms.</p>
+
+      <figure class="chart" aria-label="Precision and recall by matcher on 350 labeled pairs">
+        <figcaption>Scored on 350 hand-labeled pairs. The colored bar is what shipped.</figcaption>
+        <div class="grid3">
+          <span></span><span class="h">precision</span><span class="h">recall</span>
+          <span class="k">Brand + any shared word</span>
+          <span class="row" data-label="Brand + any shared word" data-metric="precision"><span class="track"><span class="bar" style="--v:.18"></span></span><span class="v">0.18</span></span>
+          <span class="row" data-label="Brand + any shared word" data-metric="recall"><span class="track"><span class="bar" style="--v:.98"></span></span><span class="v">0.98</span></span>
+          <span class="k">Tuned rules</span>
+          <span class="row" data-label="Tuned rules" data-metric="precision"><span class="track"><span class="bar" style="--v:.87"></span></span><span class="v">0.87</span></span>
+          <span class="row" data-label="Tuned rules" data-metric="recall"><span class="track"><span class="bar" style="--v:.75"></span></span><span class="v">0.75</span></span>
+          <span class="k on">Rules + logistic regression</span>
+          <span class="row on" data-label="Rules + logistic regression" data-metric="precision"><span class="track"><span class="bar" style="--v:1"></span></span><span class="v">1.00</span></span>
+          <span class="row on" data-label="Rules + logistic regression" data-metric="recall"><span class="track"><span class="bar" style="--v:.64"></span></span><span class="v">0.64</span></span>
+        </div>
+      </figure>
+      <p>Honestly, the logistic regression didn't beat a well-tuned rule threshold by much. I kept it because it gives a probability, and that's what splits results into "recalled" and "worth a second look, compare the model number yourself." On the 2,000 random listings it raised zero false alarms. The first version raised 373.</p>
+      <p class="stack">Python · entity matching · logistic regression · TypeScript · React</p>
+    </section>
+
+    <!-- wiki-search: told through the surprising result -->
+    <section class="project" id="wiki-search">
+      <p class="tag">Project 03</p>
+      <h2>wiki-search <span class="plinks"><a href="https://github.com/Tejesh18/wiki-search" target="_blank" rel="noopener">code</a></span></h2>
+      <p>I wanted to know what's actually inside a search engine, so I built one over 2.68 million Wikipedia passages: a BM25 inverted index and an HNSW vector index, both from scratch in Rust, scored on the Natural Questions benchmark. My HNSW index gets 0.954 recall@10 at 0.34 ms, next to hnswlib's 0.947 and FAISS's 0.949 on the same vectors.</p>
+      <p>The part that surprised me was combining them. Hybrid search is supposed to win. Here it lost:</p>
+      <figure class="chart" aria-label="nDCG@10 by retriever on 3,452 NQ questions">
+        <figcaption>nDCG@10 on all 3,452 test questions. The colored bar is the best.</figcaption>
+        <div class="bars">
+          <div class="row"><span class="k">BM25 (keywords)</span><span class="track"><span class="bar" style="--v:.305"></span></span><span class="v">0.305</span></div>
+          <div class="row on"><span class="k">Dense (embeddings + my HNSW)</span><span class="track"><span class="bar" style="--v:.497"></span></span><span class="v">0.497</span></div>
+          <div class="row"><span class="k">Hybrid (both, fused)</span><span class="track"><span class="bar" style="--v:.462"></span></span><span class="v">0.462</span></div>
+        </div>
+      </figure>
+      <p>Plain rank fusion gives the much weaker keyword list an equal vote, so it drags good results down. It does find more of the right passages in the top 50, so it's still the right input for a reranker, which is the next thing I'm running.</p>
+      <p class="stack">Rust · BM25 with block-max MaxScore · HNSW · Python · embeddings computed across 27 GitHub Actions runners</p>
+    </section>
+
+    <section class="work" id="work">
+      <h2>Work</h2>
+
+      <div class="job">
+        <p class="when">Aug 2026 – now</p>
+        <h3>AI Engineer, Auerbach Grayson</h3>
+        <p>A small team, working directly with the CTO, building one platform that replaces eight legacy systems. Clients find research on thousands of companies, request meetings with analysts and sign up for events. Partner brokers onboard their analysts and publish. I built the auth and role-based access, user and org management, onboarding imports and events, and I'm the main contributor to the pipeline that brings partner research in from their sites (logins, JavaScript viewers, zip files and all).</p>
+        <p><b>Morning Brief</b> is the thing I'm proudest of there. The sales &amp; trading desk records its standup every morning, and it used to get read once and forgotten. I built a prototype that turns it into a summary, tracked action items and a linked wiki of people and companies, and demoed it to leadership. Five days later came the first real request: let people reassign "Unassigned" action items. Then the same names spelled different ways, the summary length tuned back and forth, and one week where LLM costs hit about $45 in two days. Every call now goes through one gateway with a hard daily cap and a fallback model. It's run every weekday morning since.</p>
+      </div>
+
+      <div class="job">
+        <p class="when">May – Jul 2026</p>
+        <h3>IT Analyst, Blair-Dumond</h3>
+        <p>An architectural woodwork shop. I built a RAG assistant over their internal documents on the Claude API, replaced manual bid routing with a Python pipeline, and put IoT production tracking on the shop floor.</p>
+      </div>
+
+      <div class="job">
+        <p class="when">Apr – Jul 2026</p>
+        <h3>ML Research Assistant, VCU Health (Speich Lab)</h3>
+        <p>Uroflowmetry waveform classification: a vision model reads the numbers off clinical slides, and XGBoost sorts them into six waveform classes.</p>
+      </div>
+
+      <div class="job">
+        <p class="when">May – Jul 2026</p>
+        <h3>Data Analytics Engineer, VCU Technology Services</h3>
+        <p>Python ETL and Tableau views used across 40+ departments. Along the way I found 13 expiring contracts nobody was tracking.</p>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>I grew up in Hyderabad and did my undergrad at GRIET, then moved to Richmond for a master's in computer science at VCU (3.80). Off the clock I'm watching or playing pretty much any sport, and movies are a close second.</p>
+      <p class="small">1st place, Epitome Hackathon · 2nd place, IEEE CodXpress · Oracle Cloud Generative AI and Data Science Professional</p>
     </section>
 
     <footer class="foot">
-      <p>Happy to talk about AI work, retrieval, evals, or anything on this page.</p>
-      <p class="links">
-        <a href="mailto:tejeshannavarapu1804@gmail.com">Email</a>
-        <a href="https://github.com/Tejesh18" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/tejeshannavarapu/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </p>
+      <p>If something here is useful to you, or you think I got it wrong, I'd like to hear it: <a href="mailto:tejeshannavarapu1804@gmail.com">email</a> or <a href="https://www.linkedin.com/in/tejeshannavarapu/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <p class="small">Last updated December 1, 2026. Currently building Readout, which checks biotech trial-result press releases against what the trial registered.</p>
     </footer>
   </main>
 
