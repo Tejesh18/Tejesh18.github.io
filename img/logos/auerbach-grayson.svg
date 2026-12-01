@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><style>
+    #light-icon {
+      display: inline;
+    }
+    #dark-icon {
+      display: none;
+    }
+
+    
+  </style><g id="light-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g><g transform="matrix(20.408163265306122,0,0,20.408163265306122,142.8571428571429,0)"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="35" height="49"><svg width="35" height="49" viewBox="0 0 35 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.2632 12L4 35H9.94737L12.1579 30.2083H18.9474L19.4737 35H25L21.8947 12H15.2632ZM18.3684 25.3528H14.3158L17.6316 17.8778L18.3684 25.3528Z" fill="black"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0.796767 15.3024C5.20554 6.63247 13.8637 2.38845 22.4688 3.84354L23 0.327068C14.873 -1.24928 6.37413 2.93411 2.01848 11.5434C1.11547 13.3016 0.47806 15.1205 0 17C0.212471 16.4543 0.47806 15.848 0.796767 15.3024Z" fill="black"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M34.2159 33.8113C29.7205 42.6179 21.0955 46.6777 12.6273 44.9913L12 48.5514C19.9455 50.4252 28.4136 46.3654 32.9091 37.5588C33.7977 35.7475 34.5295 33.8737 35 32C34.7386 32.6246 34.4773 33.1867 34.2159 33.8113Z" fill="black"></path>
+</svg></svg></g></g></svg></g><g id="dark-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g><g transform="matrix(20,0,0,20,150,0)"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="35" height="50"><svg width="35" height="50" viewBox="0 0 35 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.2632 12.8695L4 35.8695H9.94737L12.1579 31.0778H18.9474L19.4737 35.8695H25L21.8947 12.8695H15.2632ZM18.3684 26.2222H14.3158L17.6316 18.7472L18.3684 26.2222Z" fill="white"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0.796767 16.1719C5.20554 7.50193 13.8637 3.25791 22.4688 4.713L23 1.19653C14.873 -0.37982 6.37413 3.80357 2.01848 12.4129C1.11547 14.1711 0.47806 15.99 0 17.8695C0.212471 17.3238 0.47806 16.7175 0.796767 16.1719Z" fill="white"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M34.2159 34.6808C29.7205 43.4874 21.0955 47.5471 12.6273 45.8608L12 49.4209C19.9455 51.2946 28.4136 47.2349 32.9091 38.4282C33.7977 36.617 34.5295 34.7432 35 32.8695C34.7386 33.494 34.4773 34.0562 34.2159 34.6808Z" fill="white"></path>
+</svg></svg></g></g></svg></g></svg>
