@@ -150,6 +150,7 @@
           <p class="result">only 15% of big companies' AI sentences are claims you can check. Apple: 47 AI sentences, zero checkable.</p>
           <p class="desc">Reads every sentence about AI in big companies' 10-K filings and labels it as a checkable claim, a vague claim, a risk warning or background. Across 1,177 sentences from 15 companies, only 15% could be checked. bge-small embeddings plus logistic regression (0.73 macro F1) beat fine-tuning on 252 hand-labeled sentences. An AWS pipeline built with Terraform (EventBridge, Lambda, S3, CloudFront) picks up new filings from EDGAR every hour.</p>
           <p class="tags"><span>python</span><span>nlp</span><span>aws lambda</span><span>terraform</span><span>react</span></p>
+          <p class="plinks"><a href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener">live ↗</a> · <a href="https://github.com/Tejesh18/ai-hype-checker" target="_blank" rel="noopener">code ↗</a></p>
         </article>
 
         <article class="item">
@@ -160,6 +161,7 @@
           <p class="result">1.00 precision, 0 false alarms on 2,000 random Amazon listings (baseline flagged 373).</p>
           <p class="desc">Checks your Amazon order history against every U.S. product recall since 2016, entirely in the browser. The hard part is matching messy product titles to recall notices. I labeled 350 listing/recall pairs and went from a baseline that flagged one in five ordinary products to 1.00 precision with zero false alarms on 2,000 random listings. The recall list rebuilds from cpsc.gov every morning.</p>
           <p class="tags"><span>python</span><span>entity matching</span><span>typescript</span><span>react</span></p>
+          <p class="plinks"><a href="https://tejesh18.github.io/recall-checker/" target="_blank" rel="noopener">live ↗</a> · <a href="https://github.com/Tejesh18/recall-checker" target="_blank" rel="noopener">code ↗</a></p>
         </article>
 
         <article class="item">
@@ -170,15 +172,17 @@
           <p class="result">hand-written HNSW: 0.954 recall@10 at 0.34 ms, vs hnswlib 0.947 and FAISS 0.949.</p>
           <p class="desc">A Wikipedia search engine built from scratch in Rust: BM25 over an inverted index (matches Anserini on NQ), block-max MaxScore for 3x faster queries, and my own HNSW vector index, which keeps pace with hnswlib and FAISS on recall and latency. Hybrid fusion and a cross-encoder reranker run on top, with the corpus embedded across 27 GitHub Actions runners.</p>
           <p class="tags"><span>rust</span><span>information retrieval</span><span>hnsw</span><span>python</span></p>
+          <p class="plinks"><a href="https://github.com/Tejesh18/wiki-search" target="_blank" rel="noopener">code ↗</a></p>
         </article>
 
         <article class="item">
           <div class="item-head">
-            <h3 class="proj"><a href="https://tejesh18.github.io/vcu-finance-dashboard/" target="_blank" rel="noopener">vcu-finance-dashboard/ ↗</a></h3>
-            <span class="when">live</span>
+            <h3 class="proj">vcu-finance-dashboard/</h3>
+            <span class="when">internal</span>
           </div>
-          <p class="desc">Spending, budgets and contracts for VCU Technology Services. An Apps Script job cleans and merges the sources every hour and pushes CSVs to the repo, and GitHub Pages serves the dashboard.</p>
+          <p class="desc">Spending, budgets and contracts for VCU Technology Services. An Apps Script job cleans and merges the sources every hour into the dashboard the department uses.</p>
           <p class="tags"><span>apps script</span><span>javascript</span><span>github pages</span></p>
+          <p class="plinks"><span class="dim">internal to VCU · private data, no public link</span></p>
         </article>
 
         <article class="item">
@@ -188,6 +192,7 @@
           </div>
           <p class="desc">Richmond arts and events in one place, pulled from existing public listings and tied to neighborhood history.</p>
           <p class="tags"><span>javascript</span><span>maps</span></p>
+          <p class="plinks"><a href="https://whats-on-rva2.vercel.app/" target="_blank" rel="noopener">live ↗</a> · <a href="https://github.com/Tejesh18/Whats-on-RVA" target="_blank" rel="noopener">code ↗</a></p>
         </article>
       </div>
     </section>
