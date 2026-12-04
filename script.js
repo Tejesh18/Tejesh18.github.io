@@ -21,6 +21,7 @@
   try {
     const data = await (await fetch('contrib.json')).json();
     document.getElementById('total').textContent = data.total.toLocaleString('en-US');
+    if (data.year) document.getElementById('year').textContent = data.year;
     const frag = document.createDocumentFragment();
     let lastMonth = -1;
     data.weeks.forEach((week, wi) => {
@@ -35,7 +36,7 @@
       const m = new Date(week[0][0] + 'T00:00:00').getMonth();
       if (m !== lastMonth) {
         const lab = document.createElement('span');
-        lab.textContent = new Date(2026, m, 1).toLocaleString('en-US', { month: 'short' });
+        lab.textContent = new Date(data.year || 2026, m, 1).toLocaleString('en-US', { month: 'short' });
         lab.style.gridColumn = String(wi + 1);
         months.append(lab);
         lastMonth = m;
