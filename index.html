@@ -136,6 +136,23 @@
     <h2 class="sec" id="projects">Projects</h2>
 
     <article class="proj">
+      <a class="thumb bench" href="https://github.com/Tejesh18/llm-serve-mlx" target="_blank" rel="noopener" aria-label="llm-serve-mlx on GitHub">
+        <span class="label">2.2x throughput, mixed load</span>
+        <span class="bm"><i>naive</i><b style="--v:.38"></b><em>20.8</em></span>
+        <span class="bm"><i>mlx-lm</i><b style="--v:.45"></b><em>24.2</em></span>
+        <span class="bm me"><i>mine</i><b style="--v:1"></b><em>54.1</em></span>
+        <span class="bm-cap">tokens/s · 16 users, long + short prompts</span>
+      </a>
+      <div class="pbody">
+        <div class="ptop"><h3>llm-serve-mlx</h3><span class="pbtns"><a href="https://github.com/Tejesh18/llm-serve-mlx" target="_blank" rel="noopener">GitHub</a></span></div>
+        <p class="why"><b>Why I built it:</b> my filing-agent's eval took ten minutes because the local model served one request at a time, and I wanted to know how production servers handle many users at once.</p>
+        <p>An LLM inference server for Apple Silicon with my own continuous-batching scheduler: chunked prefill interleaved with pipelined batched decode, built from the model and KV-cache primitives. Benchmarked back-to-back against a naive server and mlx-lm's own batching engine: under mixed long and short prompts, short requests get their first token 12x sooner with 2.2x the throughput; on uniform short prompts mlx-lm stays 8-15% faster, and the README explains why.</p>
+        <p class="tech-h">Technologies</p>
+        <p class="chips"><span>Python</span><span>MLX</span><span>Continuous batching</span><span>KV cache</span><span>FastAPI</span><span>asyncio</span><span>Load testing</span></p>
+      </div>
+    </article>
+
+    <article class="proj">
       <a class="thumb bench" href="https://github.com/Tejesh18/filing-agent" target="_blank" rel="noopener" aria-label="filing-agent on GitHub">
         <span class="label">84% → 96% accuracy</span>
         <span class="bm"><i>v1</i><b style="--v:.84"></b><em>84%</em></span>
