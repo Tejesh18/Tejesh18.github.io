@@ -136,6 +136,22 @@
     <h2 class="sec" id="projects">Projects</h2>
 
     <article class="proj">
+      <a class="thumb bench" href="https://github.com/Tejesh18/filing-agent" target="_blank" rel="noopener" aria-label="filing-agent on GitHub">
+        <span class="label">84% → 96% accuracy</span>
+        <span class="bm"><i>v1</i><b style="--v:.84"></b><em>84%</em></span>
+        <span class="bm"><i>v2</i><b style="--v:.76"></b><em>76%</em></span>
+        <span class="bm me"><i>v3</i><b style="--v:.96"></b><em>96%</em></span>
+        <span class="bm-cap">25 questions · checked against SEC XBRL</span>
+      </a>
+      <div class="pbody">
+        <div class="ptop"><h3>filing-agent</h3><span class="pbtns"><a href="https://github.com/Tejesh18/filing-agent" target="_blank" rel="noopener">GitHub</a></span></div>
+        <p>A LangGraph agent that answers questions about U.S. public companies from their SEC filings, with an eval suite that checks every answer against the SEC's own XBRL data. Runs fully local on a Mac (Qwen3-8B via MLX, native tool calling). The evals drove three versions: v1 invented source links and mis-scaled units, v2 fixed citations but the model guessed margins, v3 moved the math into a <code>financial_ratio</code> tool. Accuracy 84% → 96%, real citations 20% → 80%.</p>
+        <p class="tech-h">Technologies</p>
+        <p class="chips"><span>LangGraph</span><span>LangChain</span><span>Python</span><span>MLX</span><span>Qwen3</span><span>SEC EDGAR / XBRL</span><span>Evals</span></p>
+      </div>
+    </article>
+
+    <article class="proj">
       <a class="thumb" href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener"><img src="img/ai-hype-checker.jpg" alt="AI Hype Checker screenshot" loading="lazy" /><span class="label">15% checkable</span></a>
       <div class="pbody">
         <div class="ptop"><h3>AI Hype Checker</h3><span class="pbtns"><a href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener">Live</a><a href="https://github.com/Tejesh18/ai-hype-checker" target="_blank" rel="noopener">GitHub</a></span></div>
