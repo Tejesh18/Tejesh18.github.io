@@ -145,6 +145,7 @@
       </a>
       <div class="pbody">
         <div class="ptop"><h3>filing-agent</h3><span class="pbtns"><a href="https://github.com/Tejesh18/filing-agent" target="_blank" rel="noopener">GitHub</a></span></div>
+        <p class="why"><b>Why I built it:</b> I work at an institutional brokerage where a number is only useful if you can show its source. Pointed at SEC filings, an LLM confidently invented figures and links, so I built one that can't.</p>
         <p>A LangGraph agent that answers questions about U.S. public companies from their SEC filings, with an eval suite that checks every answer against the SEC's own XBRL data. Runs fully local on a Mac (Qwen3-8B via MLX, native tool calling). The evals drove three versions: v1 invented source links and mis-scaled units, v2 fixed citations but the model guessed margins, v3 moved the math into a <code>financial_ratio</code> tool. Accuracy 84% → 96%, real citations 20% → 80%.</p>
         <p class="tech-h">Technologies</p>
         <p class="chips"><span>LangGraph</span><span>LangChain</span><span>Python</span><span>MLX</span><span>Qwen3</span><span>SEC EDGAR / XBRL</span><span>Evals</span></p>
@@ -155,6 +156,7 @@
       <a class="thumb" href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener"><img src="img/ai-hype-checker.jpg" alt="AI Hype Checker screenshot" loading="lazy" /><span class="label">15% checkable</span></a>
       <div class="pbody">
         <div class="ptop"><h3>AI Hype Checker</h3><span class="pbtns"><a href="https://tejesh18.github.io/ai-hype-checker/" target="_blank" rel="noopener">Live</a><a href="https://github.com/Tejesh18/ai-hype-checker" target="_blank" rel="noopener">GitHub</a></span></div>
+        <p class="why"><b>Why I built it:</b> The analysts I work with keep hearing that clients want companies actually doing AI, not just talking about it. Whether a claim is specific enough to check is measurable, so I measured it.</p>
         <p>Labels every AI sentence in SEC 10-K filings as a checkable claim, a vague claim, a risk warning or background. Only 15% of 1,177 sentences were checkable; Apple went from 6 to 47 AI sentences in a year with none checkable. Embeddings + logistic regression (0.73 macro F1) beat a fine-tuned model on 252 hand-labeled sentences. Updates hourly on AWS.</p>
         <p class="tech-h">Technologies</p>
         <p class="chips"><span>Python</span><span>PyTorch</span><span>bge-small</span><span>scikit-learn</span><span>AWS Lambda</span><span>Terraform</span><span>React</span></p>
@@ -165,6 +167,7 @@
       <a class="thumb" href="https://tejesh18.github.io/recall-checker/" target="_blank" rel="noopener"><img src="img/recall-checker.jpg" alt="Recall Checker screenshot" loading="lazy" /><span class="label">0 false alarms</span></a>
       <div class="pbody">
         <div class="ptop"><h3>Recall Checker</h3><span class="pbtns"><a href="https://tejesh18.github.io/recall-checker/" target="_blank" rel="noopener">Live</a><a href="https://github.com/Tejesh18/recall-checker" target="_blank" rel="noopener">GitHub</a></span></div>
+        <p class="why"><b>Why I built it:</b> Most recalls now involve products sold online, but nobody goes back to check what they already bought. Everyone can download their order history, so I put the two lists side by side.</p>
         <p>Checks your Amazon order history against every U.S. product recall since 2016, entirely in the browser. Matching messy titles to recall notices took 350 hand-labeled pairs: the first version flagged one in five ordinary products, the final one raised 0 false alarms on 2,000 random listings at 1.00 precision.</p>
         <p class="tech-h">Technologies</p>
         <p class="chips"><span>Python</span><span>Entity matching</span><span>Logistic regression</span><span>TypeScript</span><span>React</span></p>
@@ -181,6 +184,7 @@
       </a>
       <div class="pbody">
         <div class="ptop"><h3>wiki-search</h3><span class="pbtns"><a href="https://tejesh18.github.io/wiki-search/" target="_blank" rel="noopener">Live</a><a href="https://github.com/Tejesh18/wiki-search" target="_blank" rel="noopener">GitHub</a></span></div>
+        <p class="why"><b>Why I built it:</b> I build hybrid search at work and realized I was treating vector search as a black box. I built the whole stack myself until it matched FAISS.</p>
         <p>A search engine over 2.68M Wikipedia passages, built from scratch in Rust: a BM25 inverted index with block-max MaxScore and a hand-written HNSW vector index that keeps pace with FAISS. Scored on Natural Questions: vectors 0.497 nDCG@10 vs BM25's 0.305, and plain hybrid fusion actually made ranking worse. <b>The live demo runs the Rust engine in your browser via WebAssembly.</b></p>
         <p class="tech-h">Technologies</p>
         <p class="chips"><span>Rust</span><span>WebAssembly</span><span>HNSW</span><span>BM25</span><span>Python</span><span>GitHub Actions</span></p>
