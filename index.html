@@ -48,8 +48,8 @@
     </header>
 
     <ul class="intro">
-      <li>Hi, I'm an <b>AI Engineer</b> at Auerbach Grayson, on a small team building the firm's new platform for investors and partner brokers in over 120 markets.</li>
-      <li>I build <b>LLM apps</b>, <b>retrieval systems</b> and the <b>data pipelines</b> underneath them, mostly on messy real-world data.</li>
+      <li>Hi, I'm an <b>AI Engineer</b> at Auerbach Grayson, a New York institutional brokerage. I'm a core engineer on the firm's new client platform, which connects investors with research from partner brokers in <b>120+ countries</b>.</li>
+      <li>I build <b>platforms</b>, <b>data pipelines</b> and <b>LLM applications</b>, and the concurrency-safe infrastructure underneath them.</li>
       <li>I care about <b>measuring</b> whether it worked: hand-labeled test sets, honest baselines, and writing down what broke.</li>
     </ul>
 
@@ -69,7 +69,7 @@
     <h2 class="sec">Skills</h2>
     <div class="marquee" aria-label="Skills">
       <div class="track">
-        <span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>RAG</span><span>Embeddings</span><span>Claude API</span><span>Groq</span><span>Rust</span><span>HNSW</span><span>BM25</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>NestJS</span><span>PostgreSQL</span><span>SQLite</span><span>AWS</span><span>Terraform</span><span>Docker</span><span>GitHub Actions</span>
+        <span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>RAG</span><span>Embeddings</span><span>LangChain</span><span>LangGraph</span><span>Claude API</span><span>Groq</span><span>Rust</span><span>HNSW</span><span>BM25</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>NestJS</span><span>GraphQL</span><span>PostgreSQL</span><span>SQLite</span><span>AWS</span><span>Terraform</span><span>Docker</span><span>GitHub Actions</span>
       </div>
     </div>
 
@@ -83,9 +83,21 @@
           <span class="when">Aug 2026 – Present</span>
         </summary>
         <ul>
-          <li>On the small team, working directly with the CTO, building one platform that replaces eight legacy systems: clients find research, request meetings with analysts and sign up for events; partner brokers onboard their analysts and publish.</li>
-          <li>Built auth and role-based access, user and org management, onboarding imports and events. Main contributor to the pipeline that pulls partner research in from their sites (logins, JavaScript viewers, zip files).</li>
-          <li>Pitched and built <b>Morning Brief</b>: the trading desk's daily standup becomes a summary, tracked action items and a linked wiki of people and companies. Hybrid retrieval over ~9,200 transcript chunks; after LLM costs hit ~$45 in two days, every call goes through one gateway with a daily cap and a fallback model.</li>
+          <li>Core engineer on the firm's new institutional client platform, which replaces eight legacy systems: investors discover research from partner brokers in 120+ countries, follow analysts and book meetings; partner brokers onboard their analysts and publish. Next.js, NestJS, Prisma, PostgreSQL on AWS.</li>
+          <li>Lead contributor to the serverless research-ingestion pipeline (Lambda, Step Functions, S3): Puppeteer fetchers that sign in to partner portals and share one session across parallel workers, zip bundles split with bounded decompression, and duplicate-free processing under parallel load with Postgres row locks (<code>SKIP LOCKED</code>).</li>
+          <li>Built multi-tenant access control (JWT/Passport guards, account-status checks on every request, role-based permissions), crash-safe invite delivery with idempotency keys, and <code>SERIALIZABLE</code> data migrations with audit reports.</li>
+          <li>Also built internal LLM tooling: hybrid retrieval behind a model gateway with daily token budgets and Claude-to-Groq failover.</li>
+        </ul>
+      </details>
+      <details class="job">
+        <summary>
+          <span class="pin"></span>
+          <span class="logo dark"><img src="img/logos/vcu.png" alt="VCU logo" width="40" height="40" /></span>
+          <span class="jt"><b>VCU Technology Services</b> <em class="badge">Done</em><small>Finance Dashboard Intern (Data Analytics)</small></span>
+          <span class="when">May 2026 – Jul 2026</span>
+        </summary>
+        <ul>
+          <li>Python ETL that merged 17,000+ rows from 6 sources into Tableau dashboards for 40+ departments, which surfaced 13 expiring contracts nobody was tracking.</li>
         </ul>
       </details>
       <details class="job">
@@ -93,7 +105,7 @@
           <span class="pin"></span>
           <span class="logo"><img src="img/logos/blair-dumond.png" alt="Blair-Dumond logo" width="40" height="40" /></span>
           <span class="jt"><b>Blair-Dumond</b> <em class="badge">Done</em><small>IT Analyst</small></span>
-          <span class="when">May 2026 – Jul 2026</span>
+          <span class="when">Jan 2026 – Apr 2026</span>
         </summary>
         <ul>
           <li>Built a RAG assistant on the Claude API over the company's internal documents.</li>
@@ -105,12 +117,12 @@
         <summary>
           <span class="pin"></span>
           <span class="logo dark"><img src="img/logos/vcu.png" alt="VCU logo" width="40" height="40" /></span>
-          <span class="jt"><b>Virginia Commonwealth University</b> <em class="badge">Done</em><small>ML Research Assistant · Data Analytics Engineer</small></span>
-          <span class="when">Apr 2026 – Jul 2026</span>
+          <span class="jt"><b>VCU Health, Speich Lab</b> <em class="badge">Done</em><small>ML Research Assistant</small></span>
+          <span class="when">Aug 2024 – Dec 2025</span>
         </summary>
         <ul>
-          <li>Speich Lab, VCU Health: uroflowmetry waveform classification. A vision model reads metrics off clinical slides and XGBoost sorts them into six classes.</li>
-          <li>Technology Services: Python ETL and Tableau views used across 40+ departments; found 13 expiring contracts nobody was tracking.</li>
+          <li>Built a uroflowmetry pipeline for VCU Health urologists that replaces one-by-one visual review of flow curves: Claude Vision extracts Qmax, TQmax and voided volume from 300+ clinical slides, and an XGBoost classifier sorts curves into six waveform types (about 85% accuracy).</li>
+          <li>Traced an over-predicted class back to the extraction prompt and redesigned it; demoed the pipeline to the urology team.</li>
         </ul>
       </details>
     </div>
